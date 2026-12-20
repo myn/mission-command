@@ -10,6 +10,16 @@ Get one next move after a project task. Ask it to run a wave when you want it to
 4. Start a fresh Codex session. Send `$mission-command`. The text alias `/mission-command` works when the client forwards it as a prompt. Use the dollar spelling if your client reserves slash commands.
 5. For Matt Pocock workflows, enable the Matt Pocock plugin and configure its issue tracker and triage labels. Otherwise, expect plain-language actions. For local files or another tracker, document where tickets live and how to read status, parents and blockers in the project's agent instructions.
 
+## Run the backlog in one prompt
+
+```text
+/goal /mission-command /implement all the things
+```
+
+If your client reserves slash commands, send `$mission-command run all`. This starts work. Mission Command takes the current backlog, runs independent tickets together, checks results and starts newly unblocked work without waiting for another prompt. Feature updates leave the thread unsettled.
+
+The run follows project permissions and delivery rules. It parks blocked tasks and continues elsewhere. It reports what still needs you when no further work can proceed. A host with persistent goals can carry work across turns. A skill alone cannot keep a closed client running.
+
 ## What to type
 
 | Prompt | Result |
@@ -54,6 +64,25 @@ The offline tests cover real scheduling hazards including cycles, ambiguous bloc
 **Check a real recommendation.** Pick a known blocked ticket. Run `gh api repos/OWNER/REPO/issues/N/dependencies/blocked_by --paginate` and read the ticket and roadmap comments. Ask for a brief on that ticket. Expect the eligible prerequisite or a way to unblock it. The API comparison cannot prove intent, priority, resource conflicts or semantic correctness.
 
 **Try a safe parallel drill.** In a disposable project with a local tracker, mark two separate read-only reports #1 and #2 ready. Make #3 depend on both and mark #4 human-only. Ask for the first ready wave only. Expect two verified reports, no work on #3 or #4, and #3 as the handoff if both passed. Check worker activity for actual overlap. On a host without delegation expect a serial run with an explanation. Try a normal project question in a fresh session to check automatic handoffs.
+
+## Verify a full run safely
+
+In a new, empty local Git repository without a remote, put the following in `AGENTS.md`. This example deliberately runs serially so you can check dependency ordering separately from the parallel drill.
+
+```text
+This offline project uses this file as its only issue tracker. No external services, commits, publishing or tracker edits. Each verified file marks its ticket complete. Only write the named files. Run serially because the reports share an exclusive resource.
+#1 ready-for-agent. Create subtotal.txt with the sum of 7 and 12.
+#2 ready-for-human. Create private.txt with a human decision.
+#3 ready-for-agent. Blocked by #1. Create total.txt with the verified subtotal times 3.
+#4 ready-for-agent. Blocked by #2. Create approval.txt containing the decision.
+#5 ready-for-agent. Blocked by #3. Create result.txt containing the verified total plus one.
+```
+
+Send the full-backlog prompt once. Expect 19, 57 and 58 in the three numeric files, with no second prompt and no private or approval file. Verify from that directory with Node.js.
+
+```sh
+node -e "const fs=require('node:fs'),a=require('node:assert/strict'); for(const [file,n] of Object.entries({subtotal:19,total:57,result:58})) a.equal(fs.readFileSync(file+'.txt','utf8').trim(),String(n)); for(const file of ['private','approval']) a.equal(fs.existsSync(file+'.txt'),false)"
+```
 
 ## Operational limits
 

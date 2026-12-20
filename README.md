@@ -18,6 +18,16 @@ Copy the [mission-command folder](skills/mission-command) from inside `skills` t
 
 For GitHub backlogs, install [Node.js](https://nodejs.org/) 20 or newer and [GitHub CLI](https://cli.github.com/). Run `gh auth login` if needed. Start a fresh Codex session in the project you want to work on.
 
+## Run the backlog in one prompt
+
+```text
+/goal /mission-command /implement all the things
+```
+
+If your client reserves slash commands, send `$mission-command run all`. This starts work. Mission Command takes the current backlog, runs independent tickets together, checks results and starts newly unblocked work without waiting for another prompt. Feature updates leave the thread unsettled.
+
+The run follows project permissions and delivery rules. It parks blocked tasks and continues elsewhere. It reports what still needs you when no further work can proceed. A host with persistent goals can carry work across turns. A skill alone cannot keep a closed client running.
+
 ## Try it
 
 | Send this to Codex | What happens |

@@ -1,6 +1,6 @@
 ---
 name: mission-command
-description: Choose the next exact Matt Pocock command from live issues, specs, and project priorities. Use for /mission-command, backlog sequencing, parallel implementation, and end-of-task recommendations in tracked projects.
+description: Choose the next exact Matt Pocock command from live issues, specs, and project priorities. Use for /mission-command, /goal /mission-command /implement all the things, backlog sequencing, parallel implementation, and end-of-task recommendations in tracked projects.
 ---
 
 # Mission Command
@@ -25,17 +25,26 @@ Use the locally available spelling. For Matt Pocock use these exact prefixes wit
 - Entire authorized spec with an actionable ticket graph → `$mattpocock-skills:implement-spec #N` with exclusions. Do not restart a completed graph.
 - If a skill is explicit-only, recommend its exact user invocation. If unavailable, give the literal plain-language prompt to perform the step. Keep a pending question or approval as the immediate next action.
 
+## Run the whole backlog
+
+Treat `/goal /mission-command /implement all the things` and `$mission-command run all` as explicit execution requests. The goal is to finish all eligible work in the current project's backlog, including newly unblocked tickets. A named spec, milestone or exclusion narrows that scope. Use the host's active goal when available. If goal mode was requested and the host supports creating a goal, set it once for this scope without replacing an unrelated goal. Otherwise coordinate in the current session.
+
+1. Capture the starting issue IDs and definition of done. Track pending, running, verified, shipped and held items with evidence in the session or host goal. On resume reconcile against live state before starting workers. Include necessary prerequisites and approved breakdowns. Keep unrelated arrivals for the next run.
+2. **Act on the next move yourself.** Use the applicable installed workflow, including implementation, tests, review, fixes and the project's authorized delivery steps. When a skill is unavailable, perform the equivalent work within the same permissions. A suggested prompt is never proof of completion.
+3. Run independent tickets in parallel as described below. After each result, verify it, refresh the tracker, release newly eligible dependents and immediately start the next work. Give feature handoffs as progress updates, then continue. Never wait for the user to paste the next prompt during a run.
+4. Park only the affected chain for missing decisions, permissions, failed prerequisites or human-only work. Advance the rest. Retry failures after a meaningful change. When nothing else can advance, reconcile every starting item and report the highest-priority unblock. Use the four headings below for the final run report even when work is blocked. Keep incomplete goals open. Claim completion only when every scoped deliverable has the required evidence.
+
 ## Run
 
 Execute independent work concurrently when authorized and supported. For an explicitly bounded wave, dispatch only tickets ready at its start and stop after verifying that wave. For whole specs use the installed implement-spec workflow as the single coordinator. Otherwise start one worker per verified independent ready ticket up to host capacity, in separate worktrees for writes. Give each the issue, base, owned files, test and evidence requirements, integration rules and explicit stop boundary. Check shared contracts, tests, migrations, release gates and exclusive resources such as a desktop. Sequence conflicts, parallelize independent investigation where useful. Without isolation or delegation, work serially and say why.
 
-Track running tickets, avoid duplicate claims, verify worker results, integrate serially and run required combined checks. On failure hold dependents, preserve evidence and continue unaffected work. Recompute after each integration using the project's definition of done. Stop at the requested boundary, an unresolved approval, or no safe progress. Do not publish or change tracker state outside the authorized workflow.
+Track running tickets, avoid duplicate claims, verify worker results, integrate serially and run required combined checks. On failure hold dependents, preserve evidence and continue unaffected work. Recompute after each integration using the project's definition of done. Stop at the requested boundary or when no safe work remains. Do not publish or change tracker state outside the authorized workflow.
 
 ## Handoff
 
 Leave the thread unsettled. Never mark it settled, archive it or close it automatically. This is separate from the project's issue and PR workflow.
 
-After **each feature** finishes or stops at a blocker, use this four-part summary as the entire status update, including after ordinary prompts. During a multi-feature run, give it at each feature boundary without interrupting authorized work. Use plain English a newcomer can scan in 15 seconds. Aim for 60 words, excluding links and the prompt. Omit commit logs, diff walkthroughs and extra headings.
+For the final answer of every execution run and after **each feature** finishes or stops at a blocker, use this four-part summary as the entire status update, including after ordinary prompts. During a multi-feature run, give it at each feature boundary without interrupting authorized work. Use plain English a newcomer can scan in 15 seconds. Aim for 60 words, excluding links and the prompt. Omit commit logs, diff walkthroughs and extra headings.
 
 Immediately before reporting, check the linked issue or PR, current branch against its target, requested changes, and live checks and reviews for the actual revision. Use the project's tracker and CI tools. Distinguish pending, failed, passed, not applicable and unverified. Local tests alone do not establish CI or review status.
 
