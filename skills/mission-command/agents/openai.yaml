@@ -1,4 +1,4 @@
 interface:
   display_name: "Mission Command"
-  short_description: "Find the next ticket and run independent work in parallel"
-  default_prompt: "Use $mission-command to check the live backlog and recommend my next command."
+  short_description: "Choose and complete the next eligible task autonomously"
+  default_prompt: "Use $mission-command to check the live backlog and complete the best eligible next action autonomously."

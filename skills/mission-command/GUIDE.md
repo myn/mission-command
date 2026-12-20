@@ -1,6 +1,6 @@
 # Mission Command
 
-Get one next move after a project task. Ask it to run a wave when you want it to take the work on.
+A direct invocation executes the best supported next action autonomously. Use brief for advice only. Automatic handoffs remain read-only.
 
 ## First five minutes
 
@@ -18,14 +18,15 @@ Get one next move after a project task. Ask it to run a wave when you want it to
 
 If your client reserves slash commands, send `$mission-command run all`. This starts work. Mission Command takes the current backlog, runs independent tickets together, checks results and starts newly unblocked work without waiting for another prompt. Feature updates leave the thread unsettled.
 
-The run follows project permissions and delivery rules. It parks blocked tasks and continues elsewhere. It reports what still needs you when no further work can proceed. A host with persistent goals can carry work across turns. A skill alone cannot keep a closed client running.
+The run follows project permissions and delivery rules. It handles routine triage and implementation choices using evidence, keeps the acceptance criteria intact and continues without asking you to approve its recommendation. It parks blocked tasks and continues elsewhere. It reports what still needs you when no further work can proceed. A host with persistent goals can carry work across turns. A skill alone cannot keep a closed client running.
 
 ## What to type
 
 | Prompt | Result |
 | --- | --- |
-| `$mission-command` | Read the current plan and backlog. Recommend one next step. |
-| `/mission-command #42 under roadmap #10` | Resolve the active order against the state of #42 and its dependencies. |
+| `$mission-command` | Execute and verify the top eligible recommendation. |
+| `$mission-command brief` | Read the current plan and recommend one next step. |
+| `/mission-command #42 under roadmap #10` | Execute #42 and necessary prerequisites in roadmap order. |
 | `$mission-command run the first ready wave of #42 only` | Execute compatible work concurrently, verify it, then stop before the next wave. |
 | `$mission-command run spec #42 through completion, leave #47 open` | Coordinate the eligible graph, respecting exclusions and project delivery rules. |
 | `Explain the last failing test` | With automatic handoffs, answer first and finish with the next move. |
@@ -62,6 +63,8 @@ node "$skill/scripts/backlog.mjs" --verify
 The offline tests cover real scheduling hazards including cycles, ambiguous blockers and misleading references. The live check compares GitHub GraphQL against REST for every open issue ID, open blocker count and child completion count. Check the repository name. For a different target append `OWNER/REPO`. A failure or changed backlog requires investigation before dispatch. If permissions are incomplete, check `gh auth status` and the target repository. Recheck a changing queue once it settles.
 
 **Check a real recommendation.** Pick a known blocked ticket. Run `gh api repos/OWNER/REPO/issues/N/dependencies/blocked_by --paginate` and read the ticket and roadmap comments. Ask for a brief on that ticket. Expect the eligible prerequisite or a way to unblock it. The API comparison cannot prove intent, priority, resource conflicts or semantic correctness.
+
+**Check unattended triage.** In a disposable tracker, give a needs-triage ticket a reproducible failure and clear acceptance test. A brief must leave it untouched. A direct invocation should verify the failure, triage it, fix it and run the test without asking for confirmation. Repeat with an explicit owner hold and verify the item stays untouched.
 
 **Try a safe parallel drill.** In a disposable project with a local tracker, mark two separate read-only reports #1 and #2 ready. Make #3 depend on both and mark #4 human-only. Ask for the first ready wave only. Expect two verified reports, no work on #3 or #4, and #3 as the handoff if both passed. Check worker activity for actual overlap. On a host without delegation expect a serial run with an explanation. Try a normal project question in a fresh session to check automatic handoffs.
 

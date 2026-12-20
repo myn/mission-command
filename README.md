@@ -1,8 +1,8 @@
 # Mission Command
 
-A skill for Codex and Claude Code that reads your backlog, finds the next useful task and gives you one prompt to run. It works with [Matt Pocock’s skills](https://github.com/mattpocock/skills) or on its own.
+A skill for Codex and Claude Code that reads your backlog, selects the highest-priority eligible task and carries it through verification and delivery. It works with [Matt Pocock’s skills](https://github.com/mattpocock/skills) or on its own.
 
-Ask for a brief to see what is ready and why. Ask it to run a wave to work on independent tickets in parallel. After each feature, get a 15-second summary of what works, what is blocked and what to do next.
+Direct invocation starts work. Use `brief` for a read-only recommendation. Ask it to run a wave to work on independent tickets in parallel. After each feature, get a 15-second summary of what works, what is blocked and what to do next.
 
 ## Install
 
@@ -16,8 +16,8 @@ Copy [skills/mission-command](skills/mission-command) into the skills directory 
 
 | T3 provider | Personal installation | Automatic handoff instructions | Ask for the plan |
 | --- | --- | --- | --- |
-| Codex | `~/.codex/skills/mission-command/` | `~/.codex/AGENTS.md` | `$mission-command` |
-| Claude Code | `~/.claude/skills/mission-command/` | `~/.claude/CLAUDE.md` | `/mission-command` |
+| Codex | `~/.codex/skills/mission-command/` | `~/.codex/AGENTS.md` | `$mission-command brief` |
+| Claude Code | `~/.claude/skills/mission-command/` | `~/.claude/CLAUDE.md` | `/mission-command brief` |
 
 For automatic recommendations, append [this paragraph](skills/mission-command/handoff.md) once to each applicable instructions file. Keep existing instructions. For a project-only install use `.agents/skills/` and `AGENTS.md` for Codex or `.claude/skills/` and `CLAUDE.md` for Claude Code.
 
@@ -45,17 +45,18 @@ For a complete approved graph it recommends `implement-spec` instead and identif
 
 If your client reserves slash commands, send `$mission-command run all` in Codex or `/mission-command run all` in Claude Code. This starts work. Mission Command takes the current backlog, runs independent tickets together, checks results and starts newly unblocked work without waiting for another prompt. Feature updates leave the thread unsettled.
 
-The run follows project permissions and delivery rules. It parks blocked tasks and continues elsewhere. It reports what still needs you when no further work can proceed. A host with persistent goals can carry work across turns. A skill alone cannot keep a closed client running.
+The run follows project permissions and delivery rules. It handles routine triage and implementation decisions using the available evidence. It respects explicit holds and human-only work, parks blocked tasks and continues elsewhere. It reports what still needs you when no further work can proceed. A host with persistent goals can carry work across turns. A skill alone cannot keep a closed client running.
 
 ## Try it
 
 | Example prompt | What happens |
 | --- | --- |
-| `$mission-command` | Read the backlog and recommend one next step. |
+| `$mission-command` | Complete the highest-priority eligible task. |
+| `$mission-command brief` | Read the backlog and recommend one next step. |
 | `$mission-command #42 read only` | Explain dependencies and identify independent tasks for #42. |
 | `$mission-command run the first ready wave of #42 only` | Execute eligible work, verify the results and stop before dependent tasks. |
 
-The GitHub helper only reads data. An explicit run can change files and follow your project's shipping rules. Parallel writes need a host that supports isolated workers.
+The GitHub helper only reads data. A direct invocation can change files and follow your project's shipping rules. Parallel writes need a host that supports isolated workers.
 
 [Read the guide](skills/mission-command/GUIDE.md) for a sample handoff, validation steps, other trackers and limitations.
 

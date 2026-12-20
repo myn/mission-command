@@ -1,11 +1,19 @@
 ---
 name: mission-command
-description: Choose the next exact Matt Pocock command from live issues, specs, and project priorities. Use for /mission-command, /goal /mission-command /implement all the things, backlog sequencing, parallel implementation, and end-of-task recommendations in tracked projects.
+description: Choose and autonomously execute the next Matt Pocock command from live issues, specs, and project priorities. Use for /mission-command, /goal /mission-command /implement all the things, backlog sequencing, parallel implementation, and end-of-task recommendations in tracked projects.
 ---
 
 # Mission Command
 
-**Brief** by default, including after ordinary work. Finish the requested work first. A bare invocation refreshes the plan. **Run** when asked to execute, including `/mission-command run #42`. Honor narrower scope, read-only requests and output constraints. Never infer permission to pick up another spec from a handoff. Workers return evidence to their coordinator without recursive dispatch.
+**Run autonomously** on direct invocation. A bare invocation executes the highest-priority eligible recommendation through verification and delivery. A named target limits the run to that scope and its necessary prerequisites. Run all continues through the eligible backlog. **Brief** is read-only for explicit planning, sequencing questions, ordinary end-of-task handoffs and automatic hooks. Honor narrower scope, read-only requests and output constraints. Never infer permission to pick up another spec from a handoff. Workers return evidence to their coordinator without recursive dispatch.
+
+## Decide without a human
+
+During a run, make the best-supported decision and act on it. Use the user’s instructions, current project decisions, acceptance criteria and observed evidence in that order. Choose the smallest reversible option that satisfies them. Record material assumptions and verification in the handoff. Never wait for someone to approve a routine recommendation, choose between equivalent implementations, confirm a test seam already specified, or paste the next prompt.
+
+Perform routine triage yourself, including unlabelled and needs-triage items. Verify the problem, scope, ownership and acceptance checks. When supported, apply the project’s triage transition, refresh live state and proceed. Keep existing checks unless the requirements justify a change. Resolve ordinary workflow questions and proposed defaults using the same judgment. Do not invent a human approval or override a reserved decision, explicit hold, binding permission limit or human-only task.
+
+If evidence is insufficient, investigate and try an authorized alternative. When only an external action can unblock the item, record the evidence, owner, next action and retry trigger, park that chain and continue the rest unattended. Never treat silence as consent. Report remaining blockers at the end without pausing for input.
 
 ## Establish current truth
 
@@ -16,7 +24,7 @@ description: Choose the next exact Matt Pocock command from live issues, specs, 
 
 ## What should I work on?
 
-For a bare invocation or a sequencing question, give this short live brief. No issues, tags or files need to change. Rebuild it from the configured Matt Pocock tracker each time. In T3 use the active provider's skills and tracker, regardless of which provider wrote the tickets.
+For a requested brief or a sequencing question, give this short live brief. No issues, tags or files need to change. Rebuild it from the configured Matt Pocock tracker each time. In T3 use the active provider's skills and tracker, regardless of which provider wrote the tickets.
 
 - **Now** — One linked target and why it comes first. Include exactly one pasteable implementation prompt with a finish condition.
 - **Parallel** — Name eligible siblings or other independent tickets and their separate work. If none, say what conflicts or remains unverified.
@@ -28,14 +36,14 @@ Recommend implement-spec for an approved whole feature with a complete graph and
 
 ## Choose one next move
 
-Use the locally available spelling. In Codex prefix skills with `$`. In Claude Code use `/mission-command` and the installed slash commands such as `/mattpocock-skills:implement` or `/mattpocock-skills:implement-spec`. If a host exposes shorter names, use those. For Matt Pocock use these exact prefixes with a real issue, URL or self-contained topic. Respect each skill's own approval and testing steps.
+Use the locally available spelling. In Codex prefix skills with `$`. In Claude Code use `/mission-command` and the installed slash commands such as `/mattpocock-skills:implement` or `/mattpocock-skills:implement-spec`. If a host exposes shorter names, use those. For Matt Pocock use these exact prefixes with a real issue, URL or self-contained topic. Preserve required tests and binding approvals. Decide routine workflow choices autonomously during runs.
 
 - Unresolved product decision → `$mattpocock-skills:grill-with-docs` plus the decision.
 - Agreed design without a spec → `$mattpocock-skills:to-spec` plus the context pointer.
 - Approved spec lacking a breakdown → `$mattpocock-skills:to-tickets #N`. Resume a pending breakdown approval instead of duplicating tickets.
 - One ready slice, partial spec or outstanding proof → `$mattpocock-skills:implement #N` with remaining scope. For triage use the project's triage step.
 - Entire authorized spec with an actionable ticket graph → `$mattpocock-skills:implement-spec #N` with exclusions. Do not restart a completed graph.
-- If a skill is explicit-only, recommend its exact user invocation. During authorized runs respect invocation restrictions and follow the equivalent workflow directly where allowed. Never claim a plugin ran without evidence. If unavailable, give the literal plain-language prompt to perform the step. Keep a pending question or approval as the immediate next action.
+- If a skill is explicit-only, recommend its exact user invocation. During authorized runs respect invocation restrictions and follow the equivalent workflow directly where allowed. Never claim a plugin ran without evidence. If unavailable, give the literal plain-language prompt to perform the step. In brief mode identify pending decisions. In run mode resolve delegated choices and park only genuine external gates.
 
 ## Run the whole backlog
 
@@ -67,7 +75,7 @@ Immediately before reporting, check the linked issue or PR, current branch again
 **What's left**
 - Give one to three short bullets covering only actual blockers or remaining work. If complete, use one bullet saying nothing remains. Include verified parallel work here only if relevant.
 
-**Next step** — Lead with one recommended action or decision. Follow it with exactly one copyable prompt starting with the applicable skill, including the real target and finish condition. If the specialized skill is unavailable, use `$mission-command` with the concrete request. For an empty queue, recommend stopping and give a refresh prompt for when new work arrives.
+**Next step** — Lead with one recommended action or decision. Follow it with exactly one copyable prompt starting with the applicable skill, including the real target and finish condition. If the specialized skill is unavailable, use `$mission-command` with the concrete request. For an empty queue, recommend stopping and give a refresh prompt for when new work arrives. During a run the prompt records the next action for resumption. Execute it immediately when eligible.
 
 For ordinary questions without a feature milestone, keep the answer and append one brief next command with a reason and verified parallel work if useful. Never start the next assignment just to produce a recommendation.
 
