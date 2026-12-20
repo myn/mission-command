@@ -62,7 +62,7 @@ export function summarize(issues, repo) {
     else if (/^(spec|roadmap)\b/i.test(i.title)) flags.push('check scope')
     if (blockers.size) flags.unshift('wait for ' + [...blockers].join(', '))
     if (!labels.includes('ready-for-agent') || labels.some(l => /^(needs-info|needs-triage|ready-for-human|wontfix|blocked|in.progress|parked|on.hold)$/i.test(l))) flags.push('review status')
-    return {number:i.number, title:i.title, parent, labels, blockers:[...blockers], flags, unlocks:[]}
+    return {number:i.number, title:i.title, parent, labels, total, completed, blockers:[...blockers], flags, unlocks:[]}
   })
   const index = new Map(rows.map(row => ['#' + row.number, row]))
   for (const row of rows) {
@@ -85,6 +85,41 @@ export function summarize(issues, repo) {
   }
   for (const row of rows) visit(row, new Set())
   return rows
+}
+
+// A structural shortlist only. The agent checks roadmap order, ownership and shared resources.
+export function shortlist(rows) {
+  const groups = new Map()
+  const byId = new Map(rows.map(row => ['#'+row.number,row]))
+  for (const row of rows) {
+    if (!groups.has(row.parent)) groups.set(row.parent,[])
+    groups.get(row.parent).push(row)
+  }
+  const result = []
+  for (const [parent,children] of groups) {
+    const spec = byId.get(parent)
+    // Parent summaries are informational. A held ancestor still needs a plan check.
+    const seen = new Set()
+    let ancestor = spec
+    while (ancestor && !seen.has(ancestor) && ancestor.flags.every(f => f.startsWith('parent '))) {
+      seen.add(ancestor)
+      ancestor = byId.get(ancestor.parent)
+    }
+    if (ancestor) continue
+    const ready = children.filter(c => !c.flags.length)
+    if (!ready.length) continue
+    const whole = spec && /^spec\b/i.test(spec.title) && spec.total === children.length &&
+      !spec.completed && spec.total > 0 &&
+      children.every(c => c.flags.every(f => f.startsWith('wait for ')) &&
+        c.blockers.every(id => byId.get(id)?.parent === parent))
+    const tickets = ready.map(c => c.number)
+    if (whole) {
+      result.push({skill:'implement-spec',target:spec.number,tickets})
+    } else {
+      for (const target of tickets) result.push({skill:'implement',target,tickets:[target]})
+    }
+  }
+  return result
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -119,7 +154,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       console.log('REST agrees on open issue IDs, open blocker counts and child totals/completions.')
     }
     console.log(repo, new Date().toISOString(), issues.length, 'open | candidates require plan and ownership checks')
-    for (const row of summarize(issues, repo)) {
+    const rows = summarize(issues, repo)
+    for (const option of shortlist(rows)) {
+      console.log('Check',option.skill,'#'+option.target,'| ready by edges #'+option.tickets.join(', #'))
+    }
+    for (const row of rows) {
       const {number,title,parent,labels,flags} = row
       console.log('#'+number, parent ? 'in '+parent : '', labels.join(','), '|', flags.join('; ') || 'candidate', '|', JSON.stringify(title), row.unlocks.length ? '| sole open edge for #' + row.unlocks.join(', #') : '')
     }

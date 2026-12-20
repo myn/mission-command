@@ -14,20 +14,32 @@ description: Choose the next exact Matt Pocock command from live issues, specs, 
 3. Combine native edges with explicit text prerequisites and sequencing decisions. Verify missing references, closed reasons, cross-repo links, truncated lists and contradictory evidence. A mention or parent link alone is not a dependency. Follow blockers to their first actionable prerequisite. Surface cycles with the actual chain and the decision needed. Never silently drop a blocker. Respect ownership, holds, human gates and triage. Check unlabelled items against local policy. A parent with all children closed may still need sign-off.
 4. Prefer the user's focus, then the current agreed order and release gates, then work freeing the most in-scope downstream work. Break equal ties by smaller verified scope then issue number. If a gate is waiting, advance unrelated eligible work within scope and name the wait. If nothing is ready, recommend the specific unblock, decision or verification. If the queue is empty, say so.
 
+## What should I work on?
+
+For a bare invocation or a sequencing question, give this short live brief. No issues, tags or files need to change. Rebuild it from the configured Matt Pocock tracker each time. In T3 use the active provider's skills and tracker, regardless of which provider wrote the tickets.
+
+- **Now** — One linked target and why it comes first. Include exactly one pasteable implementation prompt with a finish condition.
+- **Parallel** — Name eligible siblings or other independent tickets and their separate work. If none, say what conflicts or remains unverified.
+- **Waiting** — Show the most useful dependency chain in prerequisite → dependent order and the event that changes the recommendation. Include active owners or deferred work when relevant.
+
+Read the project's tracker and label mapping (often `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`). Group by spec using native children and explicit parent references. The helper's "Check" lines show structural possibilities in tracker order, never priority or proof of parallel safety. Apply ancestor holds, current roadmap comments, actual project labels and shared-file checks before choosing. A spec omitted by the helper can still qualify when local conventions or text-only links establish its graph.
+
+Recommend implement-spec for an approved whole feature with a complete graph and no outside gate. Name its first independent tickets and avoid separately dispatching them. Choose implement for a single ticket, a partly delivered spec, or a ready slice of a held graph where the plan explicitly allows that slice. When asked to run, follow the selected workflow instead of stopping at this brief.
+
 ## Choose one next move
 
-Use the locally available spelling. For Matt Pocock use these exact prefixes with a real issue, URL or self-contained topic. Respect each skill's own approval and testing steps.
+Use the locally available spelling. In Codex prefix skills with `$`. In Claude Code use `/mission-command` and the installed slash commands such as `/mattpocock-skills:implement` or `/mattpocock-skills:implement-spec`. If a host exposes shorter names, use those. For Matt Pocock use these exact prefixes with a real issue, URL or self-contained topic. Respect each skill's own approval and testing steps.
 
 - Unresolved product decision → `$mattpocock-skills:grill-with-docs` plus the decision.
 - Agreed design without a spec → `$mattpocock-skills:to-spec` plus the context pointer.
 - Approved spec lacking a breakdown → `$mattpocock-skills:to-tickets #N`. Resume a pending breakdown approval instead of duplicating tickets.
 - One ready slice, partial spec or outstanding proof → `$mattpocock-skills:implement #N` with remaining scope. For triage use the project's triage step.
 - Entire authorized spec with an actionable ticket graph → `$mattpocock-skills:implement-spec #N` with exclusions. Do not restart a completed graph.
-- If a skill is explicit-only, recommend its exact user invocation. If unavailable, give the literal plain-language prompt to perform the step. Keep a pending question or approval as the immediate next action.
+- If a skill is explicit-only, recommend its exact user invocation. During authorized runs respect invocation restrictions and follow the equivalent workflow directly where allowed. Never claim a plugin ran without evidence. If unavailable, give the literal plain-language prompt to perform the step. Keep a pending question or approval as the immediate next action.
 
 ## Run the whole backlog
 
-Treat `/goal /mission-command /implement all the things` and `$mission-command run all` as explicit execution requests. The goal is to finish all eligible work in the current project's backlog, including newly unblocked tickets. A named spec, milestone or exclusion narrows that scope. Use the host's active goal when available. If goal mode was requested and the host supports creating a goal, set it once for this scope without replacing an unrelated goal. Otherwise coordinate in the current session.
+Treat `/goal /mission-command /implement all the things`, `$mission-command run all` and `/mission-command run all` as explicit execution requests. The goal is to finish all eligible work in the current project's backlog, including newly unblocked tickets. A named spec, milestone or exclusion narrows that scope. Use the host's active goal when available. If goal mode was requested and the host supports creating a goal, set it once for this scope without replacing an unrelated goal. Otherwise coordinate in the current session.
 
 1. Capture the starting issue IDs and definition of done. Track pending, running, verified, shipped and held items with evidence in the session or host goal. On resume reconcile against live state before starting workers. Include necessary prerequisites and approved breakdowns. Keep unrelated arrivals for the next run.
 2. **Act on the next move yourself.** Use the applicable installed workflow, including implementation, tests, review, fixes and the project's authorized delivery steps. When a skill is unavailable, perform the equivalent work within the same permissions. A suggested prompt is never proof of completion.

@@ -4,10 +4,10 @@ Get one next move after a project task. Ask it to run a wave when you want it to
 
 ## First five minutes
 
-1. Extract the archive. Put the entire `mission-command` folder in `~/.codex/skills/` (or your custom `$CODEX_HOME/skills/`). For one repository only, use `.agents/skills/` in the repository instead. Check that the next file down is `mission-command/SKILL.md`.
-2. For automatic handoffs, append the contents of [handoff.md](handoff.md) once to the matching global `~/.codex/AGENTS.md` or the repository's `AGENTS.md`. Keep existing instructions. Without that paragraph, use the skill on demand.
+1. Extract the archive and locate the skill folder inside `skills/` if present. For Claude Code use `~/.claude/skills/mission-command/` globally or `.claude/skills/mission-command/` locally. For Codex follow these steps. Put the entire `mission-command` folder in `~/.codex/skills/` (or your custom `$CODEX_HOME/skills/`). For one repository only, use `.agents/skills/` in the repository instead. Check that the next file down is `mission-command/SKILL.md`.
+2. For automatic handoffs, append the contents of [handoff.md](handoff.md) once to the matching global `~/.codex/AGENTS.md` or the repository's `AGENTS.md`. For Claude Code use `~/.claude/CLAUDE.md` or the project `CLAUDE.md`. Keep existing instructions. Without that paragraph, use the skill on demand.
 3. For GitHub, install Node.js 20+ and GitHub CLI. Run `gh auth status` and `gh repo view` from the checkout. The helper uses your existing access. It makes read-only queries and saves no issue cache. The agent sees issue data, so use an environment approved for the repository.
-4. Start a fresh Codex session. Send `$mission-command`. The text alias `/mission-command` works when the client forwards it as a prompt. Use the dollar spelling if your client reserves slash commands.
+4. Start a fresh thread. Send `$mission-command` in Codex or `/mission-command` in Claude Code. The text alias `/mission-command` works when the client forwards it as a prompt. You can also ask “Use Mission Command to tell me what comes next.”
 5. For Matt Pocock workflows, enable the Matt Pocock plugin and configure its issue tracker and triage labels. Otherwise, expect plain-language actions. For local files or another tracker, document where tickets live and how to read status, parents and blockers in the project's agent instructions.
 
 ## Run the backlog in one prompt
@@ -51,7 +51,7 @@ To test this, ask for a feature handoff on an issue you know. Compare the link, 
 
 ## Verify your installation
 
-From a checkout, run these in PowerShell. For a POSIX shell use `skill="$HOME/.codex/skills/mission-command"` on the first line. Adjust the location for a project install.
+From a checkout, run these in PowerShell. For a POSIX shell use `skill="$HOME/.codex/skills/mission-command"` on the first line. For Claude Code replace `.codex` with `.claude`. Adjust the location for a project install.
 
 ```powershell
 $skill = "$HOME/.codex/skills/mission-command"

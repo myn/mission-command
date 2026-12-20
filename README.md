@@ -1,6 +1,6 @@
 # Mission Command
 
-A Codex skill that reads your backlog, finds the next useful task and gives you one prompt to run. It works with [Matt Pocock’s skills](https://github.com/mattpocock/skills) or on its own.
+A skill for Codex and Claude Code that reads your backlog, finds the next useful task and gives you one prompt to run. It works with [Matt Pocock’s skills](https://github.com/mattpocock/skills) or on its own.
 
 Ask for a brief to see what is ready and why. Ask it to run a wave to work on independent tickets in parallel. After each feature, get a 15-second summary of what works, what is blocked and what to do next.
 
@@ -12,11 +12,30 @@ Clone this repository with Git in PowerShell or a macOS or Linux terminal.
 git clone https://github.com/myn/mission-command.git
 ```
 
-Copy the [mission-command folder](skills/mission-command) from inside `skills` to `~/.codex/skills/`. For a project-only install, copy it to `.agents/skills/` in that project. You can also [download the ZIP](https://github.com/myn/mission-command/archive/refs/heads/main.zip) and copy the same folder.
+Copy [skills/mission-command](skills/mission-command) into the skills directory for each provider you use. You can also [download the ZIP](https://github.com/myn/mission-command/archive/refs/heads/main.zip) and copy the same folder.
 
-**Want a recommendation after ordinary prompts?** Append [this paragraph](skills/mission-command/handoff.md) once to `~/.codex/AGENTS.md` or your project's `AGENTS.md`. Preserve any existing instructions.
+| T3 provider | Personal installation | Automatic handoff instructions | Ask for the plan |
+| --- | --- | --- | --- |
+| Codex | `~/.codex/skills/mission-command/` | `~/.codex/AGENTS.md` | `$mission-command` |
+| Claude Code | `~/.claude/skills/mission-command/` | `~/.claude/CLAUDE.md` | `/mission-command` |
 
-For GitHub backlogs, install [Node.js](https://nodejs.org/) 20 or newer and [GitHub CLI](https://cli.github.com/). Run `gh auth login` if needed. Start a fresh Codex session in the project you want to work on.
+For automatic recommendations, append [this paragraph](skills/mission-command/handoff.md) once to each applicable instructions file. Keep existing instructions. For a project-only install use `.agents/skills/` and `AGENTS.md` for Codex or `.claude/skills/` and `CLAUDE.md` for Claude Code.
+
+For GitHub backlogs, install [Node.js](https://nodejs.org/) 20 or newer and [GitHub CLI](https://cli.github.com/). Run `gh auth login` if needed. Start a fresh T3 thread with the chosen provider in the project you want to work on.
+
+## What should I work on?
+
+Ask that question in a tracked project or use the command above. Mission Command checks your existing Matt Pocock labels, parent specs, dependencies and latest roadmap decisions. The brief changes with the tracker, without adding a second set of labels.
+
+**Now** — Verify exports for #42. The two formats already shipped, so only the verification ticket needs implementation.
+
+`$mattpocock-skills:implement #45 Verify both export formats against #42 and record the results.`
+
+**Parallel** — #70 is an independent documentation fix.
+
+**Waiting** — #45 → #46. Release notes follow verification.
+
+For a complete approved graph it recommends `implement-spec` instead and identifies the first independent tickets. Claude Code uses slash commands. If the plugin requires direct user invocation, paste the suggested command into that provider.
 
 ## Run the backlog in one prompt
 
@@ -24,13 +43,13 @@ For GitHub backlogs, install [Node.js](https://nodejs.org/) 20 or newer and [Git
 /goal /mission-command /implement all the things
 ```
 
-If your client reserves slash commands, send `$mission-command run all`. This starts work. Mission Command takes the current backlog, runs independent tickets together, checks results and starts newly unblocked work without waiting for another prompt. Feature updates leave the thread unsettled.
+If your client reserves slash commands, send `$mission-command run all` in Codex or `/mission-command run all` in Claude Code. This starts work. Mission Command takes the current backlog, runs independent tickets together, checks results and starts newly unblocked work without waiting for another prompt. Feature updates leave the thread unsettled.
 
 The run follows project permissions and delivery rules. It parks blocked tasks and continues elsewhere. It reports what still needs you when no further work can proceed. A host with persistent goals can carry work across turns. A skill alone cannot keep a closed client running.
 
 ## Try it
 
-| Send this to Codex | What happens |
+| Example prompt | What happens |
 | --- | --- |
 | `$mission-command` | Read the backlog and recommend one next step. |
 | `$mission-command #42 read only` | Explain dependencies and identify independent tasks for #42. |
